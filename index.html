@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Smart Attendance System</h1>
+        <p>AI-Powered Face Recognition for Automatic Attendance</p>
+    </div>
+
+    <div class="container">
+        <!-- Camera Permission Instructions -->
+        <div id="permissionInstructions" class="permission-guide">
+            <h3>📷 Camera Permission Required</h3>
+            <p>To use the attendance system, please:</p>
+            <ol>
+                <li>Click "Start Camera" below</li>
+                <li>When prompted, click "Allow" to grant camera access</li>
+                <li>If blocked, click the camera icon in your browser's address bar</li>
+                <li>Select "Always allow" for this website</li>
+            </ol>
+            <div class="browser-help">
+                <strong>If you see "Camera access denied":</strong>
+                <ul>
+                    <li><strong>Chrome:</strong> Click the camera icon in address bar → Allow</li>
+                    <li><strong>Firefox:</strong> Click the shield icon → Allow camera</li>
+                    <li><strong>Safari:</strong> Safari menu → Settings → Websites → Camera</li>
+                    <li><strong>Edge:</strong> Click the lock icon → Camera → Allow</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="camera-section">
+            <div class="video-container">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                    <div class="placeholder-content">
+                        <div class="camera-icon">📷</div>
+                        <p>Camera will appear here</p>
+                        <p class="subtitle">Click "Start Camera" to begin</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="startCamera" class="btn btn-primary">
+                    <span class="btn-text">Start Camera</span>
+                    <span id="cameraLoading" class="loading" style="display: none;"></span>
+                </button>
+                <button id="stopCamera" class="btn btn-danger" disabled>Stop Camera</button>
+                <button id="markAttendance" class="btn btn-success" disabled>Mark Attendance</button>
+                <button id="refreshCamera" class="btn btn-primary" style="display: none;">Try Again</button>
+            </div>
+
+            <div id="status" class="status" style="display: none;"></div>
+            
+            <div class="detection-info" id="detectionInfo" style="display: none;">
+                <div class="face-count" id="faceCount">Faces detected: 0</div>
+                <div>Detection confidence: <span id="confidence">0%</span></div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill" style="width: 0%;"></div>
+                </div>
+                <div class="detection-tips">
+                    <p><strong>Tips for better detection:</strong></p>
+                    <ul>
+                        <li>Ensure good lighting on your face</li>
+                        <li>Look directly at the camera</li>
+                        <li>Keep your face centered in the frame</li>
+                        <li>Avoid wearing masks or sunglasses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="attendance-section">
+            <h3>📝 Register New Student</h3>
+            <div class="student-form">
+                <input type="text" id="studentName" placeholder="Enter student name" maxlength="50">
+                <input type="text" id="studentId" placeholder="Enter student ID" maxlength="20">
+                <button id="registerStudent" class="btn btn-primary">Register</button>
+            </div>
+
+            <div class="registered-students" id="registeredStudents">
+                <h4>Registered Students:</h4>
+                <div id="studentsList" class="students-list"></div>
+            </div>
+
+            <h3>📊 Today's Attendance Records</h3>
+            <div class="attendance-controls">
+                <button id="exportAttendance" class="btn btn-primary">Export CSV</button>
+                <button id="clearAttendance" class="btn btn-danger">Clear Records</button>
+            </div>
+            <div class="attendance-list" id="attendanceList">
+                <p style="text-align: center; color: #666; padding: 20px;">
+                    No attendance records yet. Register students and start marking attendance!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
